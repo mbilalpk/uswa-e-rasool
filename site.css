@@ -1,6 +1,7 @@
-:root{color-scheme:light dark;--bg:light-dark(#fff,#071a15);--ink:light-dark(#14231d,#e4ebe5);--soft:light-dark(#53645b,#9db0a5);--line:light-dark(#e2eae5,#1a382f);--field:light-dark(#f1f6f3,#0d261f);--lift:light-dark(#e4eee8,#14352b);--green:light-dark(#0b4f3c,#9ad6bb);--brass:light-dark(#876013,#e2be74);--deep:#0b4535;--gold:#f0cf85;
+:root{color-scheme:light dark;--bg:#fff;--ink:#14231d;--soft:#53645b;--line:#e2eae5;--field:#f1f6f3;--lift:#e4eee8;--green:#0b4f3c;--brass:#876013;--mark:#f9e2ab;--deep:#0b4535;--gold:#f0cf85;
 --ur:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;--ar:Amiri,"Noto Naskh Arabic",serif;--size:18px;--read:var(--ur);--lead:2.35;--ease:.2s cubic-bezier(.2,.7,.3,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#071a15;--ink:#e4ebe5;--soft:#9db0a5;--line:#1a382f;--field:#0d261f;--lift:#14352b;--green:#9ad6bb;--brass:#e2be74;--mark:#6d5417}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#071a15;--ink:#e4ebe5;--soft:#9db0a5;--line:#1a382f;--field:#0d261f;--lift:#14352b;--green:#9ad6bb;--brass:#e2be74;--mark:#6d5417}
 :root[data-face=naskh]{--read:"Noto Naskh Arabic",Amiri,serif;--lead:2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
@@ -16,7 +17,7 @@ svg{display:block}main{width:100%}
 .wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(16px,4cqi,48px)}
 
 /* top bar */
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 header .wrap{max-width:none;display:flex;align-items:center;gap:8px;min-height:68px;padding-inline:20px}
 header .name{margin-inline-end:auto;display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;color:var(--green);white-space:nowrap;min-height:44px}
 header .name svg{width:38px;padding:8px;flex:none;color:var(--gold);background:var(--deep);border-radius:12px}
@@ -105,7 +106,7 @@ footer .wrap{max-width:none;display:flex;flex-wrap:wrap;gap:4px 32px;justify-con
 .hit{display:block;padding:14px 20px;border-radius:20px;margin-inline:-12px;transition:background var(--ease)}
 .hit:hover{background:var(--field)}
 .hit b{color:var(--green)}.hit small{color:var(--soft);font-size:14px}
-mark{background:light-dark(#f9e2ab,#6d5417);color:inherit;border-radius:6px;padding-inline:2px}
+mark{background:var(--mark);color:inherit;border-radius:6px;padding-inline:2px}
 .note{color:var(--soft)}
 
 /* reading */
