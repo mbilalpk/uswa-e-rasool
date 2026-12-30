@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mbilalpk.github.io/uswa-e-rasool/sitemap.xml
