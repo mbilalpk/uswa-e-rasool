@@ -94,6 +94,9 @@ header .seek{width:clamp(150px,24vw,280px);justify-content:flex-start;color:var(
 .faq h3{font-size:18px;line-height:2.1;color:var(--green)}
 .en{font:16px/1.75 system-ui,"Segoe UI",Roboto,sans-serif}#home .en h2{font-size:22px;line-height:1.4}
 #home>section:last-child{padding-bottom:clamp(40px,6cqi,68px)}
+.app{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding:22px 26px;border-radius:24px;background:var(--field)}
+.app h2{margin:0;font-size:22px}.app p{margin:0;color:var(--soft);font-size:16px}
+.app .btn{background:#0b4535;color:#fff}.app .btn:hover{background:#1d7a61}
 footer{color:var(--soft);padding-block:18px;font-size:14px;border-top:1px solid var(--line);margin-top:auto}
 footer .wrap{max-width:none;display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;padding-inline:20px}
 
