@@ -49,6 +49,48 @@ if(text){
   if(u==slug){const el=text.querySelector(`[data-b="${+b}"]`);if(el){el.classList.add('lit');const go=()=>scrollTo(0,el.getBoundingClientRect().top+scrollY-90);go();document.fonts?.ready.then(go)}}}catch{}
 }
 
+/* save and share a topic or a dua */
+const SITE='https://mbilalpk.github.io/uswa-e-rasool/', BOOK='اُسوۂ رسولِ اکرم ﷺ';
+const pic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const KEEP=pic('M7 4h10a1 1 0 0 1 1 1v15l-6-4.200L6 20V5a1 1 0 0 1 1-1z'), SEND=pic('M8.700 10.700l6.600-3.800M8.700 13.300l6.600 3.800M9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 5.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0z');
+const kept=()=>{const k=load('ur-kept',[]);return Array.isArray(k)?k.filter(x=>x&&/^[a-z0-9-]+$/.test(x.u)&&/^[pd]\d+-\d+$/.test(x.id)):[]};
+const same=(a,b)=>a.u==b.u&&a.id==b.id;
+const tidy=s=>s.replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').trim();
+let hush;
+const say=h=>{let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.innerHTML=h;t.className='on';clearTimeout(hush);hush=setTimeout(()=>t.className='',3500)};
+const words=x=>[x.a?`*${x.t}*\n\n${x.a}`:`*${x.t}*`+(x.n&&x.n!=x.t?`\n${x.n}`:''),BOOK,SITE+x.u+'/#'+x.id].join('\n\n');
+const copy=async s=>{try{await navigator.clipboard.writeText(s)}catch{const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';($('share')||document.body).append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw 0}};
+const share=x=>{
+ let d=$('share');
+ if(!d){d=document.createElement('dialog');d.id='share';d.setAttribute('aria-labelledby','share-t');document.body.append(d);d.onclick=e=>{if(e.target==d)d.close()}}
+ const s=words(x), more=window.UswaApp?.share?()=>UswaApp.share(s):navigator.share?()=>navigator.share({text:s}).catch(()=>{}):null;
+ d.innerHTML=`<h2 id="share-t">${esc(x.t)}</h2><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(s)}">واٹس ایپ پر بھیجیں</a><button class="btn" data-do="copy">متن اور لنک کاپی کریں</button>${more?'<button class="btn" data-do="more">دوسری ایپ سے بھیجیں</button>':''}<button class="shut" data-do="shut">بند کریں</button>`;
+ d.querySelector('a').onclick=()=>setTimeout(()=>d.close());
+ d.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const w=b.dataset.do;if(w=='copy'){try{await copy(s);say('کاپی ہو گیا')}catch{say('کاپی نہیں ہو سکا')}}if(w=='more')more();d.close()});
+ d.showModal()};
+const toggle=x=>{const k=kept(),on=k.some(y=>same(x,y));save('ur-kept',on?k.filter(y=>!same(x,y)):[x,...k]);
+ if(!on&&!kept().some(y=>same(x,y))){say('محفوظ نہیں ہو سکا');return false}
+ say(on?'فہرست سے ہٹا دیا گیا':`محفوظ ہو گیا <a href="${up}saved/">فہرست دیکھیں</a>`);return !on};
+const pair=(x,long)=>{const s=document.createElement('span');s.className='mk'+(long?' full':'');
+ s.innerHTML=`<button class="keep">${KEEP}${long?'<span></span>':''}</button><button class="send" aria-label="شیئر کریں" title="شیئر کریں">${SEND}${long?'<span>شیئر کریں</span>':''}</button>`;
+ const [k,t]=s.children, paint=on=>{k.setAttribute('aria-pressed',on);k.title=on?'محفوظ ہے':'محفوظ کریں';k.setAttribute('aria-label',k.title);if(long)k.lastChild.textContent=k.title};
+ paint(kept().some(y=>same(x,y)));k.onclick=()=>paint(toggle(x));t.onclick=()=>share(x);return s};
+if(text){
+ const u=location.pathname.split('/').filter(Boolean).pop(), n=document.body.dataset.name, clean=e=>{const c=e.cloneNode(true);c.querySelectorAll('sup').forEach(x=>x.remove());return tidy(c.textContent)};
+ let topic=n;
+ text.querySelectorAll('h1,h2,.arab[id]').forEach(e=>{const dua=e.matches('.arab'),s=clean(e).replace(/\s*[:：]$/,'');if(!dua)topic=s.replace(/\n/g,' ');
+  e.append(pair(dua?{u,id:e.id,t:topic,n,a:s}:{u,id:e.id,t:topic,n},e.matches('h1')))});
+ /* the fonts arrive late and move the page, so go to the shared place once more */
+ const at=/^#[pd]\d+-\d+$/.test(location.hash)&&$(location.hash.slice(1));
+ if(at){let moved=0;const no=()=>moved=1;['wheel','touchstart','keydown','mousedown'].forEach(x=>addEventListener(x,no,{once:true,passive:true}));at.scrollIntoView();document.fonts?.ready.then(()=>moved||at.scrollIntoView())}
+}
+const list=$('kept');
+if(list){
+ const draw=()=>{const k=kept();list.innerHTML=k.length?'':'<p>ابھی کچھ محفوظ نہیں۔ کسی عنوان یا دعا کے ساتھ بنے نشان '+KEEP+' کو دبائیں تو وہ یہاں آ جائے گی۔</p>';
+  k.forEach(x=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<a href="../${x.u}/#${x.id}"><b>${esc(x.t)}</b>${x.n&&x.n!=x.t?`<small>${esc(x.n)}</small>`:''}${x.a?`<span class="ar" lang="ar">${esc(x.a).replace(/\([^()]*\)|[^\s()]*[ٹڈڑںےہگچپژکیھۂۓۃ۰-۹][^\s()]*| ?\u06da/g,m=>(m.match(/[\u064b-\u0652\u0670]/g)||[]).length>1?m:`<span class="ref">${m}</span>`).replace(/\n/g,'<br>')}</span>`:''}</a>`;const m=pair(x);m.firstChild.addEventListener('click',draw);d.append(m);list.append(d)})};
+ draw();addEventListener('pageshow',e=>e.persisted&&draw());
+}
+
 /* home: carry on reading, and links from the first version of the site (#p166-2) */
 const start=$('start');
 if(start){
