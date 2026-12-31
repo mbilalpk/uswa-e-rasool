@@ -8,5 +8,5 @@ Uswa e Rasool e Akram ﷺ by Dr Muhammad Abdul Hai Arifi: a modern website for r
 [**⬇ Download the Android app (APK, 2 MB)**](https://github.com/mbilalpk/uswa-e-rasool/raw/main/android/uswa-e-rasool.apk)
 
 - The complete book is inside the app, so it works without internet.
-- Version 1.0, for Android 8 or newer. It asks for no permissions.
+- Version 1.0 (build 3, 31 December 2026), for Android 8 or newer. It asks for no permissions.
 - To install: open the downloaded file on your phone and allow installing from this source when Android asks.
