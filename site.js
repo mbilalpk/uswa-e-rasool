@@ -95,6 +95,10 @@ if(now)fetch('daily.json').then(r=>r.json()).then(all=>{
   now.querySelector('a').onclick=()=>{try{sessionStorage.setItem('ur-lit',x.u+'|'+x.i)}catch{}};
   now.querySelector('.end').append(pair({u:x.u,id:x.id,t:x.t,n:x.n,a:x.a}));now.hidden=false};
  draw();document.addEventListener('visibilitychange',()=>document.hidden||draw());addEventListener('pageshow',draw)}).catch(()=>{});
+/* the duas page */
+document.querySelectorAll('.duas .day').forEach(e=>{const {u,id,i,n,a}=e.dataset;
+ e.querySelector('.end a').onclick=()=>{try{sessionStorage.setItem('ur-lit',u+'|'+i)}catch{}};
+ e.querySelector('.end').append(pair({u,id,t:e.querySelector('h3').textContent,n,a}))});
 const list=$('kept');
 if(list){
  const draw=()=>{const k=kept();list.innerHTML=k.length?'':'<p>ابھی کچھ محفوظ نہیں۔ کسی عنوان یا دعا کے ساتھ بنے نشان '+KEEP+' کو دبائیں تو وہ یہاں آ جائے گی۔</p>';

@@ -2,6 +2,8 @@
 
 > Uswa e Rasool e Akram ﷺ (also written Uswah Rasool-e-Akram) is an Urdu book by Dr Muhammad Abdul Hai Arifi, a disciple of Maulana Ashraf Ali Thanwi. It collects the Sunnah and teachings of the Prophet Muhammad ﷺ for daily life: faith, purification, salah, fasting, hajj, zakat, rights of parents and neighbours, manners, marriage, illness and funerals. This website has the complete Urdu text, free to read and search, with one page for each chapter.
 
+- [مسنون دعائیں، موقع کے لحاظ سے](https://mbilalpk.github.io/uswa-e-rasool/duain/): Masnoon Duain, the duas of the book grouped by occasion
+
 ## تعارف، تاثرات اور عرضِ مؤلف
 
 - [مآخذ](https://mbilalpk.github.io/uswa-e-rasool/maakhiz/): Maakhiz, Sources

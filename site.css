@@ -180,3 +180,5 @@ article .arab:target{box-shadow:0 0 0 2px var(--brass)}
 .item{position:relative;margin-top:12px;padding:12px 20px;border-radius:22px;background:var(--field)}.item a{display:block}.item .mk{position:absolute;top:10px;inset-inline-end:10px}.item b,.item small{display:block;margin-inline-end:84px}.item b{color:var(--green)}.item small{display:block;color:var(--soft);font-size:14px}
 .item .ref{font-family:Amiri,"Noto Naskh Arabic",serif;word-spacing:normal}.item .ur{display:block}.item .ar{display:block;font:22px/2.1 var(--ar);word-spacing:.14em;color:var(--green)}
 @media print{.mk{display:none}}
+.duas h2{font-size:clamp(23px,3cqi,30px);line-height:2;margin-top:34px;color:var(--green);scroll-margin-top:76px}.duas .quick{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}.duas .quick a{min-height:48px;padding:0 16px;border-radius:16px;font-size:16px}.duas .quick a::after{display:none}.duas .day{margin-top:14px}.duas h3{font-size:18px;line-height:2.1;color:var(--brass);margin-bottom:4px}.duas .day .end small{display:inline;font-size:15px}.duas .day .end b{color:var(--soft);font-size:15px}
+#side .kept+.cap{margin-top:14px}
