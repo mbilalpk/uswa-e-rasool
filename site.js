@@ -53,7 +53,7 @@ if(text){
 const SITE='https://mbilalpk.github.io/uswa-e-rasool/', BOOK='اُسوۂ رسولِ اکرم ﷺ';
 const pic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const KEEP=pic('M7 4h10a1 1 0 0 1 1 1v15l-6-4.200L6 20V5a1 1 0 0 1 1-1z'), SEND=pic('M8.700 10.700l6.600-3.800M8.700 13.300l6.600 3.800M9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 5.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0z');
-const kept=()=>{const k=load('ur-kept',[]);return Array.isArray(k)?k.filter(x=>x&&/^[a-z0-9-]+$/.test(x.u)&&/^[pd]\d+-\d+$/.test(x.id)):[]};
+const kept=()=>{const k=load('ur-kept',[]);return Array.isArray(k)?k.filter(x=>x&&/^[a-z0-9-]+$/.test(x.u)&&/^[pds]\d+-\d+$/.test(x.id)):[]};
 const same=(a,b)=>a.u==b.u&&a.id==b.id;
 const tidy=s=>s.replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').trim();
 let hush;
@@ -81,13 +81,24 @@ if(text){
  text.querySelectorAll('h1,h2,.arab[id]').forEach(e=>{const dua=e.matches('.arab'),s=clean(e).replace(/\s*[:：]$/,'');if(!dua)topic=s.replace(/\n/g,' ');
   e.append(pair(dua?{u,id:e.id,t:topic,n,a:s}:{u,id:e.id,t:topic,n},e.matches('h1')))});
  /* the fonts arrive late and move the page, so go to the shared place once more */
- const at=/^#[pd]\d+-\d+$/.test(location.hash)&&$(location.hash.slice(1));
+ const at=/^#[pds]\d+-\d+$/.test(location.hash)&&$(location.hash.slice(1));
  if(at){let moved=0;const no=()=>moved=1;['wheel','touchstart','keydown','mousedown'].forEach(x=>addEventListener(x,no,{once:true,passive:true}));at.scrollIntoView();document.fonts?.ready.then(()=>moved||at.scrollIntoView())}
 }
+
+/* home: one sunnah or dua a day, by the reader's own date; daily.json is part of the site and the app, so it needs no server */
+const now=$('today');
+if(now)fetch('daily.json').then(r=>r.json()).then(all=>{
+ let was;
+ const draw=()=>{const d=new Date(),day=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);if(day==was)return;was=day;
+  const x=all[day%all.length],dua=x.k=='dua';let date='';try{date=ud(new Intl.DateTimeFormat('ur-PK-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long'}).format(d))}catch{}
+  now.innerHTML=`<div class="day"><div class="top"><h2 id="h-today">${dua?'آج کی دعا':'آج کی سنت'}</h2><time>${esc(date)}</time></div><div class="txt">${x.h}</div><div class="end"><a href="${x.u}/#${x.id}"><b>${esc(x.t)}</b>${x.n!=x.t?`<small>${esc(x.n)}</small>`:''}</a></div></div>`;
+  now.querySelector('a').onclick=()=>{try{sessionStorage.setItem('ur-lit',x.u+'|'+x.i)}catch{}};
+  now.querySelector('.end').append(pair({u:x.u,id:x.id,t:x.t,n:x.n,a:x.a}));now.hidden=false};
+ draw();document.addEventListener('visibilitychange',()=>document.hidden||draw());addEventListener('pageshow',draw)}).catch(()=>{});
 const list=$('kept');
 if(list){
  const draw=()=>{const k=kept();list.innerHTML=k.length?'':'<p>ابھی کچھ محفوظ نہیں۔ کسی عنوان یا دعا کے ساتھ بنے نشان '+KEEP+' کو دبائیں تو وہ یہاں آ جائے گی۔</p>';
-  k.forEach(x=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<a href="../${x.u}/#${x.id}"><b>${esc(x.t)}</b>${x.n&&x.n!=x.t?`<small>${esc(x.n)}</small>`:''}${x.a?`<span class="ar" lang="ar">${esc(x.a).replace(/\([^()]*\)|[^\s()]*[ٹڈڑںےہگچپژکیھۂۓۃ۰-۹][^\s()]*| ?\u06da/g,m=>(m.match(/[\u064b-\u0652\u0670]/g)||[]).length>1?m:`<span class="ref">${m}</span>`).replace(/\n/g,'<br>')}</span>`:''}</a>`;const m=pair(x);m.firstChild.addEventListener('click',draw);d.append(m);list.append(d)})};
+  k.forEach(x=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<a href="../${x.u}/#${x.id}"><b>${esc(x.t)}</b>${x.n&&x.n!=x.t?`<small>${esc(x.n)}</small>`:''}${x.a&&x.id[0]=='s'?`<span class="ur">${esc(x.a).replace(/\n/g,'<br>')}</span>`:x.a?`<span class="ar" lang="ar">${esc(x.a).replace(/\([^()]*\)|[^\s()]*[ٹڈڑںےہگچپژکیھۂۓۃ۰-۹][^\s()]*| ?\u06da/g,m=>(m.match(/[\u064b-\u0652\u0670]/g)||[]).length>1?m:`<span class="ref">${m}</span>`).replace(/\n/g,'<br>')}</span>`:''}</a>`;const m=pair(x);m.firstChild.addEventListener('click',draw);d.append(m);list.append(d)})};
  draw();addEventListener('pageshow',e=>e.persisted&&draw());
 }
 
