@@ -25,11 +25,12 @@ look();
 /* sidebar */
 const side=$('side'), menu=o=>{side.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o);if(o)see()};
 $('menu').onclick=()=>menu(!side.classList.contains('open'));
+/* the smaller headings of a chapter open under it, in the sidebar and on the home page */
 let toc;
-$('toc').onclick=async e=>{const b=e.target.closest('button');if(!b){if(e.target.closest('a'))menu(false);return}
+[$('toc'),$('chapters')].forEach(x=>x&&(x.onclick=async e=>{const b=e.target.closest('button');if(!b){if(e.target.closest('a'))menu(false);return}
  const r=b.parentNode,on=b.getAttribute('aria-expanded')=='true',n=r.nextElementSibling,s=b.dataset.s;b.setAttribute('aria-expanded',!on);
  if(n?.tagName=='UL'){n.hidden=on;return}
- try{toc??=await(await fetch(up+'toc.json')).json();if(r.nextElementSibling?.tagName!='UL')r.insertAdjacentHTML('afterend','<ul>'+toc[s].map(([i,t])=>`<li><a href="${up}${s}/#${i}"><span>${esc(t)}</span></a></li>`).join('')+'</ul>')}catch{b.setAttribute('aria-expanded',false)}};
+ try{toc??=await(await fetch(up+'toc.json')).json();if(r.nextElementSibling?.tagName!='UL')r.insertAdjacentHTML('afterend','<ul>'+toc[s].map(([i,t])=>`<li><a href="${up}${s}/#${i}"><span>${esc(t)}</span></a></li>`).join('')+'</ul>')}catch{b.setAttribute('aria-expanded',false)}}));
 function see(){const a=side.querySelector('li [aria-current]')||side.querySelector('[aria-current]');if(!a)return;const t=a.getBoundingClientRect(),v=side.getBoundingClientRect();if(v.height&&(t.top<v.top+20||t.bottom>v.bottom-40))side.scrollTop+=t.top-v.top-v.height/3}
 see();
 document.addEventListener('click',e=>{if(!e.target.closest('#side,#menu'))menu(false);if(!e.target.closest('#set,#gear'))gear(false)});
@@ -124,7 +125,7 @@ if(list){
 /* home: carry on reading, and links from the first version of the site (#p166-2) */
 const start=$('start');
 if(start){
- const l=load('ur-place');if(l?.u&&/^[a-z0-9-]+$/.test(l.u)&&/^p\d+-\d+$/.test(l.id)){start.href=l.u+'/#'+l.id;start.textContent='جہاں چھوڑا تھا وہاں سے پڑھیں'}
+ const l=load('ur-place');if(l?.u&&/^[a-z0-9-]+$/.test(l.u)&&/^p\d+-\d+$/.test(l.id)){start.href=l.u+'/#'+l.id;start.textContent='دوبارہ پڑھیں: '+(l.t||'جہاں چھوڑا تھا')}
  const m=/^#p(\d+)(?:-(\d+))?$/.exec(location.hash);
  if(m)fetch('toc.json').then(r=>r.json()).then(t=>{let best,top=0,key=(+m[1])*100+(+m[2]||0);for(const u in t)for(const [i,s] of t[u]){const [,a,b]=/^p(\d+)-(\d+)$/.exec(i);const n=a*100+ +b;if(n<=key&&n>top){top=n;best=u=='_'?s+'/':u+'/#'+i}}if(best)location.replace(best)}).catch(()=>{});
 }
