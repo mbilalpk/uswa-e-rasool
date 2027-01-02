@@ -100,19 +100,20 @@ if(now)fetch('daily.json').then(r=>r.json()).then(all=>{
   now.querySelector('a').onclick=()=>{try{sessionStorage.setItem('ur-lit',x.u+'|'+x.i)}catch{}};
   now.querySelector('.end').append(pair({u:x.u,id:x.id,t:x.t,n:x.n,a:x.a}));now.hidden=false};
  draw();document.addEventListener('visibilitychange',()=>document.hidden||draw());addEventListener('pageshow',draw)}).catch(()=>{});
-/* home: put the site's icon on the phone's home screen. Chrome can ask by itself; elsewhere, and on every iPhone, show the steps */
-const pin=$('pin');
-if(pin&&!window.UswaApp&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches){
- let ask;pin.hidden=false;
+/* home and the end of the menu: put the site's icon on the phone's home screen. Chrome can ask by itself; elsewhere, and on every iPhone, show the steps */
+const pins=[$('pin'),$('pin-menu')].filter(Boolean);
+if(pins.length&&!window.UswaApp&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches){
+ let ask;const show=on=>pins.forEach(x=>x.hidden=!on);show(true);
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
- addEventListener('appinstalled',()=>{pin.hidden=true;say('ہوم اسکرین پر شامل ہو گیا')});
- pin.querySelector('button').onclick=async()=>{
+ addEventListener('appinstalled',()=>{show(false);say('ہوم اسکرین پر شامل ہو گیا')});
+ const put=async()=>{
   if(ask){const a=ask;ask=0;a.prompt();return}
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1, droid=/Android/.test(navigator.userAgent), en=s=>`<b lang="en" dir="ltr">${s}</b>`;
   const apple=`<li>یہ صفحہ سفاری (${en('Safari')}) میں کھولیں۔</li><li>شیئر ${SEND_IOS} کا نشان دبائیں۔ نظر نہ آئے تو پہلے تین نقطے ${en('•••')} دبائیں، پھر ${en('Share')}۔</li><li>${en('Add to Home Screen')} چنیں۔</li><li>${en('Add')} دبائیں۔</li>`,
    other=`<li>یہ صفحہ کروم (${en('Chrome')}) میں کھولیں۔</li><li>اوپر کونے میں تین نقطے ${en('⋮')} دبائیں۔</li><li>${en('Add to home screen')} یا ${en('Install app')} چنیں۔</li><li>${en('Install')} یا ${en('Add')} دبائیں۔</li>`;
   const d=box();d.innerHTML=`<h2 id="share-t">ہوم اسکرین پر شامل کریں</h2>${ios?'':`<h3>${droid?'':'اینڈرائیڈ فون'}</h3><ol>${other}</ol>`}${droid?'':`<h3>${ios?'':'آئی فون'}</h3><ol>${apple}</ol>`}<button class="shut">بند کریں</button>`;
-  d.querySelector('button').onclick=()=>d.close();d.showModal()}}
+  d.querySelector('button').onclick=()=>d.close();d.showModal()};
+ pins.forEach(x=>(x.matches('button')?x:x.querySelector('button')).onclick=put)}
 /* the duas page */
 document.querySelectorAll('.duas .day').forEach(e=>{const {u,id,i,n,a}=e.dataset;
  e.querySelector('.end a').onclick=()=>{try{sessionStorage.setItem('ur-lit',u+'|'+i)}catch{}};
