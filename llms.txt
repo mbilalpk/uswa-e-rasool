@@ -1,4 +1,4 @@
-# اُسوۂ رسولِ اکرم ﷺ (Uswa e Rasool e Akram)
+# اُسوۂ رسولِ اکرم صلی اللہ علیہ وسلم (Uswa e Rasool e Akram)
 
 > Uswa e Rasool e Akram ﷺ (also written Uswah Rasool-e-Akram) is an Urdu book by Dr Muhammad Abdul Hai Arifi, a disciple of Maulana Ashraf Ali Thanwi. It collects the Sunnah and teachings of the Prophet Muhammad ﷺ for daily life: faith, purification, salah, fasting, hajj, zakat, rights of parents and neighbours, manners, marriage, illness and funerals. This website has the complete Urdu text, free to read and search, with one page for each chapter.
 
@@ -15,7 +15,7 @@
 
 - [خطبہ](https://mbilalpk.github.io/uswa-e-rasool/khutba/): Khutba
 - [لمعات](https://mbilalpk.github.io/uswa-e-rasool/lamaat-quranic-ayat/): Lamaat, Quranic Ayat
-- [عزمِ اتباع اُسوۂ رسُول اکرم ﷺ](https://mbilalpk.github.io/uswa-e-rasool/azm-ittiba-e-uswa-e-rasool/): Azm e Ittiba e Uswa e Rasool
+- [عزمِ اتباع اُسوۂ رسُول اکرم صلی اللہ علیہ وسلم](https://mbilalpk.github.io/uswa-e-rasool/azm-ittiba-e-uswa-e-rasool/): Azm e Ittiba e Uswa e Rasool
 - [فلاحِ دارین](https://mbilalpk.github.io/uswa-e-rasool/falah-e-darain/): Falah e Darain
 - [بشارتِ تبلیغ](https://mbilalpk.github.io/uswa-e-rasool/basharat-e-tabligh/): Basharat e Tabligh
 - [دین مبین فی اَربعین](https://mbilalpk.github.io/uswa-e-rasool/arbaeen-40-hadith/): Deen e Mubeen fi Arbaeen, 40 Hadith
@@ -24,31 +24,31 @@
 
 - [صِفاتِ قدسیَہ](https://mbilalpk.github.io/uswa-e-rasool/sifat-e-qudsia/): Sifat e Qudsia, Hadith e Qudsi
 - [بشریتِ کاملہ](https://mbilalpk.github.io/uswa-e-rasool/bashariyat-e-kamila/): Bashariyat e Kamila
-- [آپ ﷺ کے بعض عوارضِ بشریت کے ظہور کی حکمت](https://mbilalpk.github.io/uswa-e-rasool/awariz-e-bashariyat-ki-hikmat/): Awariz e Bashariyat ki Hikmat
+- [آپ صلی اللہ علیہ وسلم کے بعض عوارضِ بشریت کے ظہور کی حکمت](https://mbilalpk.github.io/uswa-e-rasool/awariz-e-bashariyat-ki-hikmat/): Awariz e Bashariyat ki Hikmat
 
 ## خصوصیاتِ اندازِ زندگانی
 
 - [درس گاہِ رُشد و ہدایت](https://mbilalpk.github.io/uswa-e-rasool/darsgah-e-rushd-o-hidayat/): Darsgah e Rushd o Hidayat
 - [نظام الاوقات اندرون خانہ](https://mbilalpk.github.io/uswa-e-rasool/nizam-ul-auqat/): Nizam ul Auqat, Daily Routine at Home
-- [خواب اور بیداری میں آنحضرت ﷺ کا طرز و طریق](https://mbilalpk.github.io/uswa-e-rasool/khwab-aur-bedari/): Khwab aur Bedari, Sleeping and Waking
-- [محسنِ انسانیت ﷺ کا حسنِ سلوک ازواجِ مطہرات رضی اللہ عنہن کے ساتھ](https://mbilalpk.github.io/uswa-e-rasool/azwaj-e-mutahharat-husn-e-sulook/): Azwaj e Mutahharat ke Sath Husn e Sulook
-- [نبی کریم ﷺ کے کھانے پینے کا انداز](https://mbilalpk.github.io/uswa-e-rasool/khane-peene-ka-andaz/): Khane Peene ka Andaz, Eating and Drinking
-- [نبی الرحمۃ ﷺ کا معمول لباس اور آرائش](https://mbilalpk.github.io/uswa-e-rasool/libas-aur-araish/): Libas aur Araish, Clothing
-- [آنحضرت ﷺ کی بعض عاداتِ مُبارکہ](https://mbilalpk.github.io/uswa-e-rasool/adaat-e-mubaraka/): Adaat e Mubaraka
-- [آنحضرت ﷺ کے معمولاتِ سفر](https://mbilalpk.github.io/uswa-e-rasool/mamulat-e-safar/): Mamulat e Safar, Travel
+- [خواب اور بیداری میں آنحضرت صلی اللہ علیہ وسلم کا طرز و طریق](https://mbilalpk.github.io/uswa-e-rasool/khwab-aur-bedari/): Khwab aur Bedari, Sleeping and Waking
+- [محسنِ انسانیت صلی اللہ علیہ وسلم کا حسنِ سلوک ازواجِ مطہرات رضی اللہ عنہن کے ساتھ](https://mbilalpk.github.io/uswa-e-rasool/azwaj-e-mutahharat-husn-e-sulook/): Azwaj e Mutahharat ke Sath Husn e Sulook
+- [نبی کریم صلی اللہ علیہ وسلم کے کھانے پینے کا انداز](https://mbilalpk.github.io/uswa-e-rasool/khane-peene-ka-andaz/): Khane Peene ka Andaz, Eating and Drinking
+- [نبی الرحمۃ صلی اللہ علیہ وسلم کا معمول لباس اور آرائش](https://mbilalpk.github.io/uswa-e-rasool/libas-aur-araish/): Libas aur Araish, Clothing
+- [آنحضرت صلی اللہ علیہ وسلم کی بعض عاداتِ مُبارکہ](https://mbilalpk.github.io/uswa-e-rasool/adaat-e-mubaraka/): Adaat e Mubaraka
+- [آنحضرت صلی اللہ علیہ وسلم کے معمولاتِ سفر](https://mbilalpk.github.io/uswa-e-rasool/mamulat-e-safar/): Mamulat e Safar, Travel
 
 ## تعلیماتِ دینِ اکمل و اتم
 
 - [ایمانیات](https://mbilalpk.github.io/uswa-e-rasool/imaniyat/): Imaniyat, Faith
 - [نماز و متعلقات نماز](https://mbilalpk.github.io/uswa-e-rasool/taharat/): Taharat, Purification
-- [آنحضرت ﷺ کی عادات ستُودہ قضائے حاجت کے بارے میں](https://mbilalpk.github.io/uswa-e-rasool/qaza-e-hajat-aur-istinja/): Qaza e Hajat aur Istinja
+- [آنحضرت صلی اللہ علیہ وسلم کی عادات ستُودہ قضائے حاجت کے بارے میں](https://mbilalpk.github.io/uswa-e-rasool/qaza-e-hajat-aur-istinja/): Qaza e Hajat aur Istinja
 - [مِسواک](https://mbilalpk.github.io/uswa-e-rasool/miswak/): Miswak ki Sunnatein
 - [غُسل](https://mbilalpk.github.io/uswa-e-rasool/ghusl/): Ghusl
 - [وضو](https://mbilalpk.github.io/uswa-e-rasool/wuzu-ka-masnoon-tariqa/): Wuzu ka Masnoon Tariqa, Wudu
 - [نماز](https://mbilalpk.github.io/uswa-e-rasool/namaz/): Namaz, Salah
 - [نماز کے بعد کے معمولات](https://mbilalpk.github.io/uswa-e-rasool/namaz-ke-baad-ke-mamulat/): Namaz ke Baad ke Mamulat
-- [حضور ﷺ کی نماز کی کیفیت](https://mbilalpk.github.io/uswa-e-rasool/huzoor-ki-namaz-ki-kaifiyat/): Huzoor ﷺ ki Namaz ki Kaifiyat
-- [حضور ﷺ کی خاص نمازیں](https://mbilalpk.github.io/uswa-e-rasool/huzoor-ki-khas-namazein/): Huzoor ﷺ ki Khas Namazein
+- [حضور صلی اللہ علیہ وسلم کی نماز کی کیفیت](https://mbilalpk.github.io/uswa-e-rasool/huzoor-ki-namaz-ki-kaifiyat/): Huzoor ﷺ ki Namaz ki Kaifiyat
+- [حضور صلی اللہ علیہ وسلم کی خاص نمازیں](https://mbilalpk.github.io/uswa-e-rasool/huzoor-ki-khas-namazein/): Huzoor ﷺ ki Khas Namazein
 - [اورادِ مَسنونہ صبح و شام](https://mbilalpk.github.io/uswa-e-rasool/subah-o-sham-ke-azkar/): Subah o Sham ke Azkar, Morning and Evening Adhkar
 - [تسبیحاتِ شام و سحر](https://mbilalpk.github.io/uswa-e-rasool/tasbihat-e-sham-o-sahar/): Tasbihat e Sham o Sahar
 - [انداز قرأت](https://mbilalpk.github.io/uswa-e-rasool/andaz-e-qirat/): Andaz e Qirat
@@ -61,8 +61,8 @@
 - [ذِکرُ اللہ](https://mbilalpk.github.io/uswa-e-rasool/zikrullah/): Zikrullah, Dhikr
 - [قرآن مجید کی عظمت و فضیلت](https://mbilalpk.github.io/uswa-e-rasool/quran-majeed-ki-fazilat/): Quran Majeed ki Fazilat
 - [دُعا](https://mbilalpk.github.io/uswa-e-rasool/dua/): Dua
-- [حضور ﷺ کی بعض دُعائیں](https://mbilalpk.github.io/uswa-e-rasool/huzoor-ki-baaz-duaen/): Huzoor ﷺ ki Duaen
-- [حضور ﷺ کی تعلیم کردہ بعض دعائیں](https://mbilalpk.github.io/uswa-e-rasool/taleem-karda-duaen/): Huzoor ﷺ ki Taleem Karda Duaen
+- [حضور صلی اللہ علیہ وسلم کی بعض دُعائیں](https://mbilalpk.github.io/uswa-e-rasool/huzoor-ki-baaz-duaen/): Huzoor ﷺ ki Duaen
+- [حضور صلی اللہ علیہ وسلم کی تعلیم کردہ بعض دعائیں](https://mbilalpk.github.io/uswa-e-rasool/taleem-karda-duaen/): Huzoor ﷺ ki Taleem Karda Duaen
 - [صلوٰۃ و سلام](https://mbilalpk.github.io/uswa-e-rasool/salat-o-salam/): Salat o Salam, Darood
 - [استغفار](https://mbilalpk.github.io/uswa-e-rasool/istighfar/): Istighfar
 - [استعاذہ](https://mbilalpk.github.io/uswa-e-rasool/istiaza/): Istiaza
@@ -76,7 +76,7 @@
 - [مسجد کے متعلق احکام](https://mbilalpk.github.io/uswa-e-rasool/masjid-ke-ahkam/): Masjid ke Ahkam
 - [ماہِ صیام رمضانُ المبارک کا خطبہ](https://mbilalpk.github.io/uswa-e-rasool/ramzan-ka-khutba/): Ramzan ka Khutba, Ramadan
 - [رویت ہلال](https://mbilalpk.github.io/uswa-e-rasool/ruyat-e-hilal/): Ruyat e Hilal, Moon Sighting
-- [تروایح](https://mbilalpk.github.io/uswa-e-rasool/taraweeh/): Taraweeh
+- [تراویح](https://mbilalpk.github.io/uswa-e-rasool/taraweeh/): Taraweeh
 - [شبِ قدر](https://mbilalpk.github.io/uswa-e-rasool/shab-e-qadr/): Shab e Qadr
 - [رمضان المبارک کے علاوہ دوسرے ایام کے روزے](https://mbilalpk.github.io/uswa-e-rasool/nafli-roze/): Nafli Roze, Voluntary Fasts
 - [صَومِ وِصال](https://mbilalpk.github.io/uswa-e-rasool/saum-e-wisal/): Saum e Wisal
@@ -84,7 +84,7 @@
 - [مسنون اعمال عید الاضحیٰ](https://mbilalpk.github.io/uswa-e-rasool/eid-ul-azha/): Eid ul Azha ke Aamal
 - [حج و عمرہ](https://mbilalpk.github.io/uswa-e-rasool/hajj-o-umrah/): Hajj o Umrah
 - [حجۃ الوداع کی تفصیل](https://mbilalpk.github.io/uswa-e-rasool/hajjat-ul-wida/): Hajjat ul Wida
-- [عرفات میں آپ ﷺ کا خطبہ اور وقوف](https://mbilalpk.github.io/uswa-e-rasool/khutba-e-arafat/): Khutba e Arafat
+- [عرفات میں آپ صلی اللہ علیہ وسلم کا خطبہ اور وقوف](https://mbilalpk.github.io/uswa-e-rasool/khutba-e-arafat/): Khutba e Arafat
 - [زکوٰۃ و صَدقہ](https://mbilalpk.github.io/uswa-e-rasool/zakat-o-sadqa/): Zakat o Sadqa
 - [ہجرت جہاد و شہادت](https://mbilalpk.github.io/uswa-e-rasool/hijrat-jihad-shahadat/): Hijrat, Jihad, Shahadat
 - [معاملات حقوق](https://mbilalpk.github.io/uswa-e-rasool/huqooq-un-nafs/): Muamlat, Huqooq un Nafs
@@ -109,26 +109,26 @@
 - [سرنامہ پر بسم اللہ لکھنا](https://mbilalpk.github.io/uswa-e-rasool/bismillah-likhna/): Bismillah Likhna
 - [امتیاز قومی اور لباس](https://mbilalpk.github.io/uswa-e-rasool/imtiyaz-e-qaumi-aur-libas/): Imtiyaz e Qaumi aur Libas
 - [میزبانی و مہمانی کے حقوق](https://mbilalpk.github.io/uswa-e-rasool/mehman-nawazi/): Mezbani o Mehmani ke Huqooq
-- [مسلم خواتین کیلئے اللہ تعالیٰ اور رسول اللہ ﷺ کے احکامات](https://mbilalpk.github.io/uswa-e-rasool/muslim-khawateen-ke-ahkam/): Muslim Khawateen ke Ahkam
+- [مسلم خواتین کیلئے اللہ تعالیٰ اور رسول اللہ صلی اللہ علیہ وسلم کے احکامات](https://mbilalpk.github.io/uswa-e-rasool/muslim-khawateen-ke-ahkam/): Muslim Khawateen ke Ahkam
 - [ممنوعات شرعیہ](https://mbilalpk.github.io/uswa-e-rasool/mamnooat-e-sharia/): Mamnooat e Sharia
 - [دُرَرِ منثورَہ](https://mbilalpk.github.io/uswa-e-rasool/durar-e-mansoora/): Durar e Mansoora
-- [طب نبوی ﷺ](https://mbilalpk.github.io/uswa-e-rasool/tibb-e-nabvi/): Tibb e Nabvi
+- [طب نبوی صلی اللہ علیہ وسلم](https://mbilalpk.github.io/uswa-e-rasool/tibb-e-nabvi/): Tibb e Nabvi
 - [اخلاقیات، اخلاقِ حمیدہ](https://mbilalpk.github.io/uswa-e-rasool/akhlaq-e-hameeda/): Akhlaq e Hameeda, Good Character
 - [اخلاقِ رذیلہ](https://mbilalpk.github.io/uswa-e-rasool/akhlaq-e-razila/): Akhlaq e Razila
 - [گناہ](https://mbilalpk.github.io/uswa-e-rasool/gunah/): Gunah
 - [علاماتِ قہر الٰہی](https://mbilalpk.github.io/uswa-e-rasool/alamat-e-qahr-e-ilahi/): Alamat e Qahr e Ilahi
-- [نبی الرحمۃ ﷺ کے معمولاتِ یومیہ](https://mbilalpk.github.io/uswa-e-rasool/mamulat-e-yaumia/): Mamulat e Yaumia, Daily Routine
+- [نبی الرحمۃ صلی اللہ علیہ وسلم کے معمولاتِ یومیہ](https://mbilalpk.github.io/uswa-e-rasool/mamulat-e-yaumia/): Mamulat e Yaumia, Daily Routine
 - [دِن کی سنتیں](https://mbilalpk.github.io/uswa-e-rasool/din-ki-sunnatein/): Din ki Sunnatein
 - [رات کی سنتیں](https://mbilalpk.github.io/uswa-e-rasool/raat-ki-sunnatein/): Raat ki Sunnatein
 - [مناکحت اور متعلقہ معاملات](https://mbilalpk.github.io/uswa-e-rasool/nikah/): Nikah, Marriage
-- [بنتِ رسول ﷺ حضرت فاطمہ زہرا رضی اللہ عنہا کا با برکت نکاح](https://mbilalpk.github.io/uswa-e-rasool/hazrat-fatima-ka-nikah/): Hazrat Fatima Zahra ka Nikah
+- [بنتِ رسول صلی اللہ علیہ وسلم حضرت فاطمہ زہرا رضی اللہ عنہا کا با برکت نکاح](https://mbilalpk.github.io/uswa-e-rasool/hazrat-fatima-ka-nikah/): Hazrat Fatima Zahra ka Nikah
 - [حضرت فاطمہ زہرا رضی اللہ عنہا کی رخصتی کے بعد](https://mbilalpk.github.io/uswa-e-rasool/hazrat-fatima-rukhsati-ke-baad/): Hazrat Fatima Zahra, Rukhsati ke Baad
 - [نومولود](https://mbilalpk.github.io/uswa-e-rasool/naumolood/): Naumolood, Newborn
 - [مرض و عیادت، موت و مَا بعد الموت مرض و علاج](https://mbilalpk.github.io/uswa-e-rasool/marz-o-ayadat-maut/): Marz o Ayadat, Maut aur Janaza
 
 ## مکتوبِ تعزیت، درود شریف، نعت اور مناجات
 
-- [حضور اکرم ﷺ کا مکتوبِ تعزیت، معاذ بن جبل رضی اللہ عنہ کے بیٹے کی وفات پر](https://mbilalpk.github.io/uswa-e-rasool/maktoob-e-taziyat/): Maktoob e Taziyat
+- [حضور اکرم صلی اللہ علیہ وسلم کا مکتوبِ تعزیت، معاذ بن جبل رضی اللہ عنہ کے بیٹے کی وفات پر](https://mbilalpk.github.io/uswa-e-rasool/maktoob-e-taziyat/): Maktoob e Taziyat
 - [درود شریف](https://mbilalpk.github.io/uswa-e-rasool/darood-sharif/): Darood Sharif
 - [نعت شریف](https://mbilalpk.github.io/uswa-e-rasool/naat-sharif/): Naat Sharif, Qasida Burda
 - [مناجات](https://mbilalpk.github.io/uswa-e-rasool/munajat/): Munajat

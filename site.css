@@ -182,3 +182,5 @@ article .arab:target{box-shadow:0 0 0 2px var(--brass)}
 @media print{.mk{display:none}}
 .duas h2{font-size:clamp(23px,3cqi,30px);line-height:2;margin-top:34px;color:var(--green);scroll-margin-top:76px}.duas .quick{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}.duas .quick a{min-height:48px;padding:0 16px;border-radius:16px;font-size:16px}.duas .quick a::after{display:none}.duas .day{margin-top:14px}.duas h3{font-size:18px;line-height:2.1;color:var(--brass);margin-bottom:4px}.duas .day .end small{display:inline;font-size:15px}.duas .day .end b{color:var(--soft);font-size:15px}
 #side .kept+.cap{margin-top:14px}
+/* icon on the home screen */
+.app+.app{margin-top:12px}#share ol{margin:0;padding-inline-start:30px;list-style:urdu outside;line-height:2.2}#share li::marker{color:var(--brass)}#share h3{font-size:16px;color:var(--brass)}#share h3:empty{display:none}#share ol b{font:600 14px/1.4 system-ui,"Segoe UI",Roboto,sans-serif}#share ol svg{display:inline-block;width:20px;vertical-align:-4px;color:var(--brass)}#share{max-height:calc(100dvh - 32px);overflow:auto}

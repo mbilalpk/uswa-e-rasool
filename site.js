@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i), root=document.documentElement, up=document.body.dataset.up;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ud=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';').replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';').replace(/ﷺ/g,'صلی اللہ علیہ وسلم');
 document.body.style.setProperty('--stars',`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="1.500"><path d="M40 0 51.700 11.700H68.300V28.300L80 40 68.300 51.700V68.300H51.700L40 80 28.300 68.300H11.700V51.700L0 40 11.700 28.300V11.700H28.300z"/><path d="M40 20 45.900 25.900H54.100V34.100L60 40 54.100 45.900V54.100H45.900L40 60 34.100 54.100H25.900V45.900L20 40 25.900 34.100V25.900H34.100z"/></svg>')}")`);
 
 /* light and dark: follows the device until the reader picks one */
@@ -50,9 +50,10 @@ if(text){
 }
 
 /* save and share a topic or a dua */
-const SITE='https://mbilalpk.github.io/uswa-e-rasool/', BOOK='اُسوۂ رسولِ اکرم ﷺ';
+const SITE='https://mbilalpk.github.io/uswa-e-rasool/', BOOK='اُسوۂ رسولِ اکرم صلی اللہ علیہ وسلم';
 const pic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const KEEP=pic('M7 4h10a1 1 0 0 1 1 1v15l-6-4.200L6 20V5a1 1 0 0 1 1-1z'), SEND=pic('M8.700 10.700l6.600-3.800M8.700 13.300l6.600 3.800M9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 5.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0z');
+const SEND_IOS=pic('M12 15V3.500M8.500 7L12 3.500 15.500 7M7.500 10.500H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8.500a1 1 0 0 0-1-1h-1.500');
 const kept=()=>{const k=load('ur-kept',[]);return Array.isArray(k)?k.filter(x=>x&&/^[a-z0-9-]+$/.test(x.u)&&/^[pds]\d+-\d+$/.test(x.id)):[]};
 const same=(a,b)=>a.u==b.u&&a.id==b.id;
 const tidy=s=>s.replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').trim();
@@ -60,10 +61,11 @@ let hush;
 const say=h=>{let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.innerHTML=h;t.className='on';clearTimeout(hush);hush=setTimeout(()=>t.className='',3500)};
 const words=x=>[x.a?`*${x.t}*\n\n${x.a}`:`*${x.t}*`+(x.n&&x.n!=x.t?`\n${x.n}`:''),BOOK,SITE+x.u+'/#'+x.id].join('\n\n');
 const copy=async s=>{try{await navigator.clipboard.writeText(s)}catch{const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';($('share')||document.body).append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw 0}};
-const share=x=>{
- let d=$('share');
+const box=()=>{let d=$('share');
  if(!d){d=document.createElement('dialog');d.id='share';d.setAttribute('aria-labelledby','share-t');document.body.append(d);d.onclick=e=>{if(e.target==d)d.close()}}
- const s=words(x), more=window.UswaApp?.share?()=>UswaApp.share(s):navigator.share?()=>navigator.share({text:s}).catch(()=>{}):null;
+ return d};
+const share=x=>{
+ const d=box(), s=words(x), more=window.UswaApp?.share?()=>UswaApp.share(s):navigator.share?()=>navigator.share({text:s}).catch(()=>{}):null;
  d.innerHTML=`<h2 id="share-t">${esc(x.t)}</h2><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(s)}">واٹس ایپ پر بھیجیں</a><button class="btn" data-do="copy">متن اور لنک کاپی کریں</button>${more?'<button class="btn" data-do="more">دوسری ایپ سے بھیجیں</button>':''}<button class="shut" data-do="shut">بند کریں</button>`;
  d.querySelector('a').onclick=()=>setTimeout(()=>d.close());
  d.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const w=b.dataset.do;if(w=='copy'){try{await copy(s);say('کاپی ہو گیا')}catch{say('کاپی نہیں ہو سکا')}}if(w=='more')more();d.close()});
@@ -95,6 +97,19 @@ if(now)fetch('daily.json').then(r=>r.json()).then(all=>{
   now.querySelector('a').onclick=()=>{try{sessionStorage.setItem('ur-lit',x.u+'|'+x.i)}catch{}};
   now.querySelector('.end').append(pair({u:x.u,id:x.id,t:x.t,n:x.n,a:x.a}));now.hidden=false};
  draw();document.addEventListener('visibilitychange',()=>document.hidden||draw());addEventListener('pageshow',draw)}).catch(()=>{});
+/* home: put the site's icon on the phone's home screen. Chrome can ask by itself; elsewhere, and on every iPhone, show the steps */
+const pin=$('pin');
+if(pin&&!window.UswaApp&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches){
+ let ask;pin.hidden=false;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+ addEventListener('appinstalled',()=>{pin.hidden=true;say('ہوم اسکرین پر شامل ہو گیا')});
+ pin.querySelector('button').onclick=async()=>{
+  if(ask){const a=ask;ask=0;a.prompt();return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1, droid=/Android/.test(navigator.userAgent), en=s=>`<b lang="en" dir="ltr">${s}</b>`;
+  const apple=`<li>یہ صفحہ سفاری (${en('Safari')}) میں کھولیں۔</li><li>شیئر ${SEND_IOS} کا نشان دبائیں۔ نظر نہ آئے تو پہلے تین نقطے ${en('•••')} دبائیں، پھر ${en('Share')}۔</li><li>${en('Add to Home Screen')} چنیں۔</li><li>${en('Add')} دبائیں۔</li>`,
+   other=`<li>یہ صفحہ کروم (${en('Chrome')}) میں کھولیں۔</li><li>اوپر کونے میں تین نقطے ${en('⋮')} دبائیں۔</li><li>${en('Add to home screen')} یا ${en('Install app')} چنیں۔</li><li>${en('Install')} یا ${en('Add')} دبائیں۔</li>`;
+  const d=box();d.innerHTML=`<h2 id="share-t">ہوم اسکرین پر شامل کریں</h2>${ios?'':`<h3>${droid?'':'اینڈرائیڈ فون'}</h3><ol>${other}</ol>`}${droid?'':`<h3>${ios?'':'آئی فون'}</h3><ol>${apple}</ol>`}<button class="shut">بند کریں</button>`;
+  d.querySelector('button').onclick=()=>d.close();d.showModal()}}
 /* the duas page */
 document.querySelectorAll('.duas .day').forEach(e=>{const {u,id,i,n,a}=e.dataset;
  e.querySelector('.end a').onclick=()=>{try{sessionStorage.setItem('ur-lit',u+'|'+i)}catch{}};
@@ -125,7 +140,7 @@ const mark=(s,k)=>{const cs=[...s.normalize('NFC')],at=[];let f='';cs.forEach((c
  return (from?'… ':'')+esc(cs.slice(from,a).join(''))+'<mark>'+esc(cs.slice(a,z).join(''))+'</mark>'+esc(cs.slice(z,to).join(''))+(to<cs.length?' …':'')};
 let book,all,timer;
 const run=()=>{
- const k=fold(q.value.trim().replace(/\s+/g,' '));
+ const k=fold(q.value.replace(/ﷺ/g,'صلی اللہ علیہ وسلم').trim().replace(/\s+/g,' '));
  if(k.length<2){$('hits').innerHTML='';$('count').textContent='زیر زبر کے بغیر بھی لکھ سکتے ہیں۔';return}
  if(!all)return;
  const f=all.filter(x=>x.f.includes(k)),hit=[...f.filter(x=>x.id),...f.filter(x=>!x.id)].slice(0,80);
