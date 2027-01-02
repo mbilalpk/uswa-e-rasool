@@ -23,9 +23,9 @@ The text was corrected on 2 January 2027: misprints in duas, names, wording and 
 
 - The complete book is inside the app, so it works without internet.
 - Save topics and duas, and share them on WhatsApp or another app.
-- Version 1.0 (build 4, 31 December 2026), for Android 8 or newer. It asks for no permissions.
+- A notification with a sunnah or dua from the book every day at 7 pm. You can change the time or turn it off in the settings.
+- Version 1.3 (build 9, 2 January 2027), for Android 8 or newer, with the corrected text. The only permission it asks for is to show notifications.
 - To install: open the downloaded file on your phone and allow installing from this source when Android asks.
-- The text in this version is from before the corrections of 2 January 2027. The website has the corrected text.
 
 ## Credits
 
