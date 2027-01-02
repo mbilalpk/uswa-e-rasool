@@ -53,7 +53,7 @@ if(text){
 /* save and share a topic or a dua */
 const SITE='https://mbilalpk.github.io/uswa-e-rasool/', BOOK='اُسوۂ رسولِ اکرم صلی اللہ علیہ وسلم';
 const pic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const KEEP=pic('M7 4h10a1 1 0 0 1 1 1v15l-6-4.200L6 20V5a1 1 0 0 1 1-1z'), SEND=pic('M8.700 10.700l6.600-3.800M8.700 13.300l6.600 3.800M9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 5.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0z');
+const KEEP=pic('M12 20.300C7.600 17 3.500 13.600 3.500 9.300A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.500c0 4.300-4.100 7.700-8.500 11z'), SEND=pic('M8.700 10.700l6.600-3.800M8.700 13.300l6.600 3.800M9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 5.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0z');
 const SEND_IOS=pic('M12 15V3.500M8.500 7L12 3.500 15.500 7M7.500 10.500H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8.500a1 1 0 0 0-1-1h-1.500');
 const kept=()=>{const k=load('ur-kept',[]);return Array.isArray(k)?k.filter(x=>x&&/^[a-z0-9-]+$/.test(x.u)&&/^[pds]\d+-\d+$/.test(x.id)):[]};
 const same=(a,b)=>a.u==b.u&&a.id==b.id;
