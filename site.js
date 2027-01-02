@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i), root=document.documentElement, up=document.body.dataset.up;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const ud=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';').replace(/ﷺ/g,'صلی اللہ علیہ وسلم');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';').replace(/ﷺ/g,'<span class="saw">ﷺ</span>');
 document.body.style.setProperty('--stars',`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none" stroke="#fff" stroke-width="1.500"><path d="M40 0 51.700 11.700H68.300V28.300L80 40 68.300 51.700V68.300H51.700L40 80 28.300 68.300H11.700V51.700L0 40 11.700 28.300V11.700H28.300z"/><path d="M40 20 45.900 25.900H54.100V34.100L60 40 54.100 45.900V54.100H45.900L40 60 34.100 54.100H25.900V45.900L20 40 25.900 34.100V25.900H34.100z"/></svg>')}")`);
 
 /* light and dark: follows the device until the reader picks one */
@@ -40,10 +40,12 @@ addEventListener('keydown',e=>{if(e.key=='Escape'){menu(false);if(!$('set').hidd
 const text=$('text');
 if(text){
  const heads=[...text.querySelectorAll('h1,h2')], slug=location.pathname.split('/').filter(Boolean).pop();
+ /* the names are read before the save and share buttons go into the headings */
+ const names=heads.map(h=>{const c=h.cloneNode(true);c.querySelectorAll('sup').forEach(x=>x.remove());c.querySelector('.sub')?.before(' ');return c.textContent.replace(/\s+/g,' ').trim().replace(/\s*[:：]$/,'')});
  let tick=0,was;
  const progress=()=>{tick=0;const h=root.scrollHeight-innerHeight;$('bar').style.width=(h>0?Math.min(100,scrollY/h*100):100)+'%';
   let g=heads[0];for(const x of heads){if(x.getBoundingClientRect().top>160)break;g=x}
-  if(g==was)return;was=g;save('ur-place',{u:slug,id:g.id,t:g.textContent.trim().replace(/[:：]$/,'')});
+  if(g==was)return;was=g;save('ur-place',{u:slug,id:g.id,t:names[heads.indexOf(g)]});
   side.querySelector('li [aria-current]')?.removeAttribute('aria-current');side.querySelector(`li a[href="#${g.id}"]`)?.setAttribute('aria-current','true');see()};
  addEventListener('scroll',()=>{tick||=requestAnimationFrame(progress)},{passive:true});progress();
  try{const j=sessionStorage.getItem('ur-lit');sessionStorage.removeItem('ur-lit');const [u,b]=(j||'').split('|');
@@ -51,7 +53,7 @@ if(text){
 }
 
 /* save and share a topic or a dua */
-const SITE='https://mbilalpk.github.io/uswa-e-rasool/', BOOK='اُسوۂ رسولِ اکرم صلی اللہ علیہ وسلم';
+const SITE='https://mbilalpk.github.io/uswa-e-rasool/', BOOK='اُسوۂ رسولِ اکرم ﷺ';
 const pic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const KEEP=pic('M12 20.300C7.600 17 3.500 13.600 3.500 9.300A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.500c0 4.300-4.100 7.700-8.500 11z'), SEND=pic('M8.700 10.700l6.600-3.800M8.700 13.300l6.600 3.800M9 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 5.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0z');
 const SEND_IOS=pic('M12 15V3.500M8.500 7L12 3.500 15.500 7M7.500 10.500H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8.500a1 1 0 0 0-1-1h-1.500');
@@ -125,7 +127,7 @@ if(list){
 /* home: carry on reading, and links from the first version of the site (#p166-2) */
 const start=$('start');
 if(start){
- const l=load('ur-place');if(l?.u&&/^[a-z0-9-]+$/.test(l.u)&&/^p\d+-\d+$/.test(l.id)){start.href=l.u+'/#'+l.id;start.textContent='دوبارہ پڑھیں: '+(l.t||'جہاں چھوڑا تھا')}
+ const l=load('ur-place');if(l?.u&&/^[a-z0-9-]+$/.test(l.u)&&/^p\d+-\d+$/.test(l.id)){start.href=l.u+'/#'+l.id;start.textContent='دوبارہ پڑھیں: '+(String(l.t||'').replace(/\s*(محفوظ کریں|محفوظ ہے)\s*شیئر کریں$/,'')||'جہاں چھوڑا تھا')}
  const m=/^#p(\d+)(?:-(\d+))?$/.exec(location.hash);
  if(m)fetch('toc.json').then(r=>r.json()).then(t=>{let best,top=0,key=(+m[1])*100+(+m[2]||0);for(const u in t)for(const [i,s] of t[u]){const [,a,b]=/^p(\d+)-(\d+)$/.exec(i);const n=a*100+ +b;if(n<=key&&n>top){top=n;best=u=='_'?s+'/':u+'/#'+i}}if(best)location.replace(best)}).catch(()=>{});
 }
@@ -141,7 +143,7 @@ const mark=(s,k)=>{const cs=[...s.normalize('NFC')],at=[];let f='';cs.forEach((c
  return (from?'… ':'')+esc(cs.slice(from,a).join(''))+'<mark>'+esc(cs.slice(a,z).join(''))+'</mark>'+esc(cs.slice(z,to).join(''))+(to<cs.length?' …':'')};
 let book,all,timer;
 const run=()=>{
- const k=fold(q.value.replace(/ﷺ/g,'صلی اللہ علیہ وسلم').trim().replace(/\s+/g,' '));
+ const k=fold(q.value.trim().replace(/\s+/g,' '));
  if(k.length<2){$('hits').innerHTML='';$('count').textContent='زیر زبر کے بغیر بھی لکھ سکتے ہیں۔';return}
  if(!all)return;
  const f=all.filter(x=>x.f.includes(k)),hit=[...f.filter(x=>x.id),...f.filter(x=>!x.id)].slice(0,80);
